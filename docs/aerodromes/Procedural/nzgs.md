@@ -34,7 +34,7 @@ As seen above Gisborne's main apron consists of 4 stands.
 <li> Stands 1 and 2 are generally reserved for Air New Zealand operation. </li> 
 <li> Gates 3 and 4 available for use by aircraft with a wingspan of 21.5 m or less.</li>
 <li> Gate 4 is reserved for air ambulance operators.</li>
-<li> GA parkiing is located north of the main apron on either side of the taxilane. </li>
+<li> GA parking is located north of the main apron on either side of the taxilane. </li>
 </ul>
 
 ## Areas of Responsibility
