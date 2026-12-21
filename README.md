@@ -1,6 +1,6 @@
 # VATNZ SOPs Refresh Project
 
-[![ci](https://github.com/vatnz-dev/sops/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vatnz-dev/sops/actions/workflows/ci.yml) [![pages-build-deployment](https://github.com/vatnz-dev/sops/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/vatnz-dev/sops/actions/workflows/pages/pages-build-deployment) 
+[![ci](https://github.com/vatnz-dev/sops/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vatnz-dev/sops/actions/workflows/ci.yml)
 [![wakatime](https://wakatime.com/badge/user/aee2c50b-3ced-4d92-a929-de0362daeb37/project/f9b51418-4a41-46c9-ae52-5b5b8a9600a9.svg)](https://wakatime.com/badge/user/aee2c50b-3ced-4d92-a929-de0362daeb37/project/f9b51418-4a41-46c9-ae52-5b5b8a9600a9.svg)
 
 The VATNZ SOPs Refresh Project is an open-source collaborative project allowing members of the VATNZ community to work together to create high-quality SOPs for the virtual New Zealand FIR.
@@ -24,14 +24,20 @@ A specific channel for SOP development discussion exists on the VATNZ Discord. P
    uv sync
    ```
 
-3. **Run mkdocs locally**:
+3. **Run Zensical locally**:
    ```bash
-   uv run mkdocs serve
+   uv run zensical serve
    ```
 
 ## Build and Deployment
 
-This project uses some basic CI to automatically push the latest commits to the `main` branch to GitHub Pages. 
+Zensical reads `mkdocs.yml` for local previews. The production configuration inherits it and enables social cards. Run the same check as CI from the repository root:
+
+```bash
+uv run --locked zensical build --clean --strict -f production.yml
+```
+
+GitHub Actions checks pull requests and publishes the contents of `site/` on pushes to `main`. The repository's Pages publishing source must be set to **GitHub Actions**. A full checkout provides the Git history used for page revision dates.
 
 Because of this, all changes should be made as a Pull Request. This also ensures - 
   * That everybody has visibility of what you're working on, and can provide commit-by-commit commenting and review.
