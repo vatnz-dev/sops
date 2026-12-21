@@ -44,42 +44,23 @@ Install `uv` with the command for your platform:
 
 This creates a `.venv` folder inside the repository and installs the exact package versions recorded in `uv.lock` - so everybody is working with an identical set of dependencies. Our package list lives in `pyproject.toml`, and you should never need to install anything by hand.
 
-!!! info "Cairo and Pillow dependency"
-    As a part of the social card feature, the [Pillow](https://pillow.readthedocs.io/){ target=_blank } and [Cairo Graphics](https://www.cairographics.org/){ target=_blank } dependencies are declared in our `pyproject.toml`. This ensures the dependencies are installed when attempting to [test social card generation](#social-cards) locally.
+* Start the Zensical preview server:
 
-    If you encounter any trouble:
-
-      * Install a [GTK+ runtime](https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer/releases){ target=_blank } for Windows.
-
-
-* Once that's done, start the MkDocs service:
-
-``` py title="Run in Command Line / Terminal"
-  uv run mkdocs serve
+``` sh title="Run in Command Line / Terminal"
+  uv run zensical serve
 ```
 
+Open [localhost:8000](http://localhost:8000/) to view the site. Zensical rebuilds affected pages as you edit them. Press `Ctrl+C` in the terminal to stop the server.
+
 !!! tip "Why `uv run`?"
-    Prefixing a command with `uv run` runs it inside the project's virtual environment. It also keeps that environment in sync with `uv.lock` beforehand, so you'll pick up dependency changes automatically after pulling. Any other MkDocs command line instruction should be prefixed the same way.
-
-!!! info "Faster Preview Server"
-    You can opt to use a faster instance of the developer server by using the flag `--dirtyreload`. This just checks for any markdown that has changed since the HTML was rendered and will only reconstruct the effected pages, rather than the whole site.
-
-    `uv run mkdocs serve --dirtyreload`
-
+    This runs Zensical in the project's virtual environment and syncs dependencies with `uv.lock` before starting.
 
 ## Social Cards
 
-!!! warning "You do not need to test this feature!"
-    In general use, you will not need to test or utilize this feature, unless you are actively developing or changing the configuration. It is tedious to set up, and will be automatically run during the deploy workflow. 
+Zensical generates social cards for link previews during the production build. The default preview uses `mkdocs.yml` and skips card generation. To check the cards locally, run the same build as CI from the repository root:
 
-    If you **need** to test this feature, you can follow these instructions.
+``` sh
+uv run --locked zensical build --clean --strict -f production.yml
+```
 
-The SOPs site uses the Social Cards feature provided by Material for MkDocs. When generating these cards locally, these cards are generated and stored in `/.cache/plugin/social`.
-
-The normal `mkdocs.yml` that maintainers will run when testing locally does not include this feature by default, and must be manually included when either building, or needing to test the plugin.
-
-* To test the plugin when testing locally: `uv run mkdocs serve --config-file production.yml`
-
-* To include the plugin during a deploy build: `uv run mkdocs build --config-file production.yml`
-
-`production.yml` includes an `INHERIT` function, which essentially merges the two files together for a build deployment.
+`production.yml` inherits the site settings from `mkdocs.yml` and enables cards for pages outside the contributor guide. The generated images are in `site/assets/images/social/`.
