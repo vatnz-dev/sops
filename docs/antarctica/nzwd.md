@@ -66,7 +66,7 @@ VFR aircraft do not require a clearance to enter `Class E` airspace, but should 
 
 ### Clearances
 
-IFR clearances at NZWD may be delivered using FAA phraseology, [detailed here](../controller-skills/antarctica.md).
+IFR clearances at NZWD may be delivered using FAA phraseology, [detailed here](../controller-skills/antarctica.md#using-faa-phraseology-in-antarctica).
 
 The initial climb shall be no higher than `FL250`, with further climb to be expected on contact with the departure controller.
 

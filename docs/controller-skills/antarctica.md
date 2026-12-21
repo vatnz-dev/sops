@@ -76,8 +76,6 @@ With aircraft using the same track during climbs and descents, there is a potent
 
 Custom map layers have been created for vatSys, which can be found under `Maps > NZFX (or NZWD)`
 
-
-
 <figure markdown>
   ![NZFX and NZWD Manual Procedure Routing](./assets/antarctica_manualProcedure.png){ width="300" }
   <figcaption>NZFX and NZWD Manual Procedure Routing</figcaption>
