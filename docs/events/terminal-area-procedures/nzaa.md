@@ -9,14 +9,14 @@ title: Auckland
 === "Runway 05R"
 
     <figure markdown>
-      ![NZAA Runway 05R terminal-area split](../../assets/nzaa-runway-05r-event-split.png)
+      ![NZAA Runway 05R terminal-area split](../assets/nzaa-runway-05r-event-split.png)
       <figcaption>NZAA event split - Runway 05R</figcaption>
     </figure>
 
 === "Runway 23L"
 
     <figure markdown>
-      ![NZAA Runway 23L terminal-area split](../../assets/nzaa-runway-23l-event-split.png)
+      ![NZAA Runway 23L terminal-area split](../assets/nzaa-runway-23l-event-split.png)
       <figcaption>NZAA event split - Runway 23L</figcaption>
     </figure>
 
