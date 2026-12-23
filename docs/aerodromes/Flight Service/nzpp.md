@@ -10,9 +10,9 @@ title: NZPP - Paraparaumu
 !!! Danger "Important"
     The following are designated as Event Only positions, and may only be staffed during a VATNZ event where approved, or if explicitly authorised by the Operations Director.
 
-| Position Name   | Shortcode | Callsign                 | Frequency | Login ID | Usage      |
-| --------------- | --------- | ------------------------ | --------- | -------- | ---------- |
-| Paraparaumu FIS | PFS       | Paraparam Flight Service | 118.300   | NZPP_TWR | Primary    |
+| Position Name   | Shortcode | Callsign                 | Frequency | Login ID | Usage         |
+| --------------- | --------- | ------------------------ | --------- | -------- | ------------- |
+| Paraparaumu FIS | PFS       | Paraparam Flight Service | 118.300   | NZPP_TWR | Event Only    |
 
 ## Area of Responsibility
 

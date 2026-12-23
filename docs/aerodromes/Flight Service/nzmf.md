@@ -58,7 +58,7 @@ Refer to the **AFIS** [guide](../../controller-skills/flight-service.md#standard
 
 ### IFR Departures
 
-Milford Flight Service may relay IFR clearances issued by Christchurch Control. Controllers shall note - If there is no overlying APP/ENR controller. IFR clearances are not able to be issued. Therefore Pilots should be advised a clearance is unavailable. 
+Milford Flight Service may relay IFR clearances issued by Christchurch Control. Controllers shall note - If there is no overlying ENR controller. IFR clearances are not able to be issued. Therefore Pilots should be advised a clearance is unavailable. 
 
 Clearances remain **invalid** until Christchurch Control advises that they are released.
 
