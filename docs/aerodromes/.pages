@@ -6,4 +6,4 @@
 title: Aerodromes
 nav:
     - Overview: index.md
-    - ...
+    - "*"

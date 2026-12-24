@@ -1,12 +1,18 @@
+# ABOUTME: Checks the production SOPs build on pull requests and pushes to main.
+# ABOUTME: Publishes the verified site to GitHub Pages only from main.
 name: ci
 on:
+  pull_request:
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
-    name: Deploy MkDocs
+  build:
+    name: Build SOPs
     runs-on: ubuntu-latest
 
     steps:
@@ -23,5 +29,27 @@ jobs:
       # package versions from uv.lock. Fails if uv.lock is out of date.
       - run: uv sync --locked
 
-      - name: Deploy 
-        run: uv run mkdocs gh-deploy --force --config-file production.yml
+      - run: uv run --locked zensical build --clean --strict -f production.yml
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: site
+
+  deploy:
+    name: Deploy SOPs
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: github-pages
+
+    steps:
+      - uses: actions/configure-pages@v6
+      - uses: actions/deploy-pages@v5
+        id: deployment

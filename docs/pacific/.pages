@@ -1,4 +1,4 @@
 title: Pacific
 nav:
     - index.md
-    - ...
+    - "*"

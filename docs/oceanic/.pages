@@ -1,6 +1,7 @@
 title: Oceanic
 nav:
   - index.md
-  - ...
+  - "*"
 
-order: desc
+sort:
+  direction: desc
