@@ -54,7 +54,7 @@ markdown==3.10.3
     #   mkdocs-material
     #   properdocs
     #   pymdown-extensions
-markupsafe==3.0.3
+markupsafe==3.0.4
     # via
     #   jinja2
     #   mkdocs
