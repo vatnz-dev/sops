@@ -78,13 +78,13 @@ This plugin automatically updates your extension lines based on which frequencie
 Because of this, vatSys controllers **do not** need to manually enter extension information.  
 Your Controller Info will update automatically as you change your primed frequencies.
 
-#### How it works
+### How it works
 - When you **prime** a frequency, the plugin adds the correct sector extension lines.  
 - When you **de‑prime** a frequency, the plugin removes the corresponding extension lines.  
 
 This ensures that VATSIM Radar always see accurate, real‑time sector coverage for New Zealand.
 
-#### Manual action is not required
+### Manual action is not required
 Unlike EuroScope, vatSys has full capability to:
 - detect your active frequency  
 - update your Controller Info automatically  

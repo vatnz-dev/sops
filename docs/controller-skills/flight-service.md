@@ -4,8 +4,6 @@ title: Aerodrome Flight Information Service (AFIS)
 
 --8<-- "includes/abbreviations.md"
 
-# Aerodrome Flight Information Service (AFIS)
-
 !!! danger "Event Only Positions"
     The following positions may only be staffed during approved VATNZ events, or when authorised by the Operations Director.
 

@@ -1,5 +1,5 @@
 ---
-title: Controller Skills
+title: Controller Skills Overview
 ---
 
 In this section you can find other additional information that's helpful when Controlling in VATNZ.

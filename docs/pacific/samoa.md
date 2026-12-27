@@ -10,7 +10,7 @@
 | Faleolo Control    | FAL       | Faleolo Control       | 126.900   | NSFA_CTR | Primary |
 
 
-### Event Only Positions
+## Event Only Positions
 
 !!! Danger "Important"
     The following are designated as Event Only positions, and may only be staffed during a VATNZ event where approved, or if explicitly authorised by the Operations Director.

@@ -214,11 +214,11 @@ ICAO has classified the B747-800 and A-380 aircraft as code F aircraft (wingspan
 
 Special rules apply to Code F aircraft, such as taxiway and gate restrictions.
 
-##### Code F Stand Information
+#### Code F Stand Information
 - Contact stands for Code F aircraft are 10, 15, 16, 17 and 18.
 - Remote stands for code F aircraft are 19, 74, 75, 78 and 79.
 
-##### Code F Taxi Information
+#### Code F Taxi Information
 
 - Rapid exits `A7` to `A4` inclusive are not approved for Code F use.
 - TWY `A2`, `A3`, `A8` and `A9` are available for approved A380 operators.

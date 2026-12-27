@@ -1,0 +1,11 @@
+{# ABOUTME: Provides consistent headings for procedures, guides and changelogs. #}
+{# ABOUTME: Leaves the Markdown body and all native article controls in place. #}
+{% include "partials/actions.html" %}
+{% if page and "<h1" not in page.content %}
+  {% include "partials/title-card.html" %}
+{% endif %}
+{{ page.content }}
+{% include "partials/tags.html" %}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

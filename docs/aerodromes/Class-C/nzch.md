@@ -206,7 +206,7 @@ ICAO has classified the B747-800 and A-380 aircraft as code F aircraft (wingspan
 
 Special rules apply to Code F aircraft, such as taxiway and gate restrictions.
 
-##### Code F Information
+#### Code F Information
 
 Code F aircraft may only use Stand 30. For taxi Code F aircraft must use TWY `A` and shall be given full length either `A2` or `A7`.
 

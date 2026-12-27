@@ -1,0 +1,54 @@
+{# ABOUTME: Presents one title card for documents throughout the SOPs. #}
+{# ABOUTME: Infers section and position identifiers unless a page supplies card metadata. #}
+{% set path = page.url | trim('/') | split('/') %}
+{% set group = path[0] %}
+{% set sections = {"aerodromes":"Aerodromes","contribute":"Contributing","changelog":"Client Changelogs","enroute":"Enroute","oceanic":"Oceanic","pacific":"Pacific","antarctica":"Antarctica","controller-skills":"Controller Skills","terminal":"Terminal Area"} %}
+{% set family = "changes" if group == "changelog" else "procedure" %}
+{% set label = sections[group] | default("VATNZ") %}
+{% set title = page.meta.title | default(page.title) | default(config.site_name) %}
+{% set code = "" %}
+{% if " Overview" in title %}
+  {% set parts = title | split(" Overview") %}
+  {% set label = parts[0] %}
+  {% set title = "Overview" ~ parts[1] %}
+  {% if group == "oceanic" and path | length > 1 %}
+    {% set label = "Oceanic › " ~ label ~ " (" ~ (path[1] | upper) ~ ")" %}
+  {% endif %}
+{% elif group in ["aerodromes","antarctica"] and " - " in title %}
+  {% set parts = title | split(" - ") %}
+  {% set code = parts[0] %}
+  {% set title = parts[1] %}
+  {% if group == "aerodromes" and path | length > 2 %}
+    {% set category = namespace(title="") %}
+    {% for section in nav.items if section.title == "Aerodromes" %}
+      {% for group in section.children if group.children %}
+        {% for entry in group.children if entry.url == page.url %}
+          {% set category.title = group.title %}
+        {% endfor %}
+      {% endfor %}
+    {% endfor %}
+    {% set label = label ~ " › " ~ category.title %}
+  {% endif %}
+{% elif group in ["terminal", "enroute"] and path | length == 2 %}
+  {% set code = path[1] | upper %}
+  {% set title = title | replace(" Terminal Area", "") | replace(" (" ~ code ~ ")", "") %}
+{% elif group == "oceanic" and path | length > 1 %}
+  {% set label = label ~ " › " ~ (path[1] | upper) %}
+{% endif %}
+{% if page.meta and page.meta.card %}
+  {% set label = page.meta.card.section | default(label) %}
+  {% set code = page.meta.card.code | default(code) %}
+{% endif %}
+<h1 class="section-title" data-family="{{ family }}">
+  <span><span class="section-group">{{ label | e }}</span>{{ title | e }}{% if code %} <span class="identifier">{{ code | e }}</span>{% endif %}</span>
+  <svg viewBox="0 0 295 110" fill="none" aria-hidden="true" stroke="var(--near)" stroke-linecap="round">
+    <g stroke="var(--mid)" opacity=".33">
+      <circle cx="220" cy="54" r="75"/><circle cx="220" cy="54" r="54"/><circle cx="220" cy="54" r="33"/>
+      <path d="M220 0v110M127 54h168M175 9l90 90M175 99l90-90"/>
+    </g>
+    <circle cx="220" cy="54" r="21" fill="var(--sun)" stroke="none"/>
+    <path d="M9 90C53 99 79 39 118 50S148 93 193 70L266 28" stroke-width="1.8" stroke-dasharray="4 5"/>
+    <circle cx="118" cy="50" r="4" fill="var(--rail)" stroke-width="2"/>
+    <path transform="translate(259 32) rotate(-29) scale(.79)" fill="var(--near)" stroke="none" d="M-22-2h5l-4-10h4l9 9H2l-10-19h5L13-3h10q12 3 0 6H13L-3 22h-5L2 3H-8l-9 9h-4l4-10h-5Z"/>
+  </svg>
+</h1>
