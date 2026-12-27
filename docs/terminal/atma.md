@@ -128,7 +128,7 @@ Provided separation standards are met, aircraft may be tracked direct `SABAV` an
 
 ### Noise Abatement
 
-NZAA runs noise abatement from 2300L until 0600L. The procedures contained in [NZAA - Noise Abatement](../aerodromes/Class-C/nzaa.md#noise-abatement) may be applied within this time.
+NZAA runs noise abatement from 2300L until 0600L. The procedures contained in [NZAA - Noise Abatement](../aerodromes/Class-C/nzaa.md#noise-abatement-night-stars) may be applied within this time.
 
 Controllers shall note that only the RNP Y RWY 05R (AR) approach is authorised for use during noise abatement hours.
 
@@ -166,4 +166,4 @@ ATMA shall coordinate with TAA on any requested approach that is not nominated i
 
 ### OCR, RAN and BAY
 
-ATMA shall coordinate any track shortening outside of their control area that is not stated in [Departures - Track Shortening](#track-shortening-sids). 
+ATMA shall coordinate any track shortening outside of their control area that is not stated in [Departures - Track Shortening](#track-shortening-on-sids).

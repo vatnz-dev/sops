@@ -29,18 +29,18 @@
 - [AIRAC 2113](#airac-2113)
 
 ### 2022 Releases
-- [AIRAC 2201](#airac-2201)
-- [AIRAC 2202](#airac-2202)
-- [AIRAC 2203](#airac-2203)
-- [AIRAC 2204](#airac-2204)
+- [AIRAC 2201](2022/2201.md)
+- [AIRAC 2202](2022/2202.md)
+- [AIRAC 2203](2022/2203.md)
+- [AIRAC 2204](2022/2204.md)
 - [AIRAC 2205](#) **Not Released**
-- [AIRAC 2206](#airac-2206)
+- [AIRAC 2206](2022/2206.md)
 - [AIRAC 2207](#) **Not Released**
-- [AIRAC 2208](#airac-2208)
+- [AIRAC 2208](2022/2208.md)
 - [AIRAC 2209](#) **Not Released**
-- [AIRAC 2210](#airac-2210)
+- [AIRAC 2210](2022/2210.md)
 - [AIRAC 2211](#) **Not Released**
-- [AIRAC 2212](#airac-2212)
+- [AIRAC 2212](2022/2212.md)
 
 ## AIRAC 2013
 

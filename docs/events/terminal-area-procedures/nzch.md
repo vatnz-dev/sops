@@ -9,14 +9,14 @@ title: Christchurch
 === "Runway 02"
 
     <figure markdown>
-      ![NZCH Runway 02 terminal-area split](../../assets/nzch-runway-02-event-split.png)
+      ![NZCH Runway 02 terminal-area split](../assets/nzch-runway-02-event-split.png)
       <figcaption>NZCH event split - Runway 02</figcaption>
     </figure>
 
 === "Runway 20"
 
     <figure markdown>
-      ![NZCH Runway 20 terminal-area split](../../assets/nzch-runway-20-event-split.png)
+      ![NZCH Runway 20 terminal-area split](../assets/nzch-runway-20-event-split.png)
       <figcaption>NZCH event split - Runway 20</figcaption>
     </figure>
 

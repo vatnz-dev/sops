@@ -55,7 +55,7 @@ Vava'u and Niue have a Flight Information Service, while only Vava'u weirdly has
 Clearances remain **invalid** until Auckland Radio advises that they are released. Controllers shall note aircraft cruising below `FL245` shall be advised they will only get a traffic service
 
 
-Refer to the **AFIS** [guide](../../controller-skills/flight-service.md#standard-phraseology).
+Refer to the **AFIS** [guide](../controller-skills/flight-service.md#standard-phraseology).
 
 
 ### Departures

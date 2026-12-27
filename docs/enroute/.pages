@@ -8,4 +8,5 @@ nav:
     - NAK.md
     - KAI.md
     - STH.md
-    - ...
+    - glob: "*"
+      ignore_no_matches: true

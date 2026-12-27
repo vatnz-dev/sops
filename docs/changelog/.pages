@@ -1,7 +1,8 @@
 title: Client Changelogs
 nav:
-    - ...
+    - "*"
     - oceanic
     - historical.md
 
-order: desc
+sort:
+  direction: desc

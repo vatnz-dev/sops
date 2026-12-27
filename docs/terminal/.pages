@@ -3,4 +3,4 @@ nav:
     - Auckland Terminal Area: atma.md
     - Wellington Terminal Area: wtma.md
     - Queenstown Terminal Area: qtma.md
-    - ...
+    - "*"

@@ -59,7 +59,7 @@ WTMA may track-shorten where practical within their sector. Anything outside of 
 
 ### Issuing STARs for Short Sectors
 
-Refer to [STAR Clearance for NZNS & NZWB](../aerodromes/Class-C/nzwn.md#star-clearance-for-nzns--nzwb)
+Refer to [STAR Clearance for NZNS & NZWB](../aerodromes/Class-C/nzwn.md#star-clearance-for-nzns-nzwb)
 
 ## Arrivals 
 

@@ -1,10 +1,10 @@
 ---
-  title: Working with MkDocs
+  title: Working with Zensical
 ---
 
 --8<-- "includes/abbreviations.md"
 
-All of Markdown's default syntax is supported by MkDocs - including links, images, etc. MkDocs also has some other additional features which are pretty nifty.
+Zensical supports standard Markdown links and images. The SOPs also use the following extensions.
 
 ### Buttons
 
@@ -44,7 +44,7 @@ Admonitions are enabled and are very handy for delivering extra information that
 
 
 
-You can see a list of [all admonition blocks here](https://squidfunk.github.io/mkdocs-material/reference/admonitions/){target=new}.
+You can see a list of [all admonition blocks here](https://zensical.org/docs/authoring/admonitions/){target=new}.
 
 !!! note
     Never use collapsible blocks - if it needs the additional information drawn to it, it should be displayed all the time.

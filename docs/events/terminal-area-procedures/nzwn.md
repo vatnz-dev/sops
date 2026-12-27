@@ -11,14 +11,14 @@ title: Wellington
     === "Northern traffic"
 
         <figure markdown>
-          ![NZWN Runway 16 northern traffic terminal-area split](../../assets/nzwn-runway-16-northern-traffic-split.png)
+          ![NZWN Runway 16 northern traffic terminal-area split](../assets/nzwn-runway-16-northern-traffic-split.png)
           <figcaption>NZWN event split - Runway 16, northern traffic</figcaption>
         </figure>
 
     === "Western and southern traffic"
 
         <figure markdown>
-          ![NZWN Runway 16 western and southern traffic terminal-area split](../../assets/nzwn-runway-16-western-southern-traffic-split.png)
+          ![NZWN Runway 16 western and southern traffic terminal-area split](../assets/nzwn-runway-16-western-southern-traffic-split.png)
           <figcaption>NZWN event split - Runway 16, western and southern traffic</figcaption>
         </figure>
 
@@ -27,14 +27,14 @@ title: Wellington
     === "Northern traffic"
 
         <figure markdown>
-          ![NZWN Runway 34 northern traffic terminal-area split](../../assets/nzwn-runway-34-northern-traffic-split.png)
+          ![NZWN Runway 34 northern traffic terminal-area split](../assets/nzwn-runway-34-northern-traffic-split.png)
           <figcaption>NZWN event split - Runway 34, northern traffic</figcaption>
         </figure>
 
     === "Western and southern traffic"
 
         <figure markdown>
-          ![NZWN Runway 34 western and southern traffic terminal-area split](../../assets/nzwn-runway-34-western-southern-traffic-split.png)
+          ![NZWN Runway 34 western and southern traffic terminal-area split](../assets/nzwn-runway-34-western-southern-traffic-split.png)
           <figcaption>NZWN event split - Runway 34, western and southern traffic</figcaption>
         </figure>
 

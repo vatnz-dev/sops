@@ -4,7 +4,7 @@ title: Building Blocks
 
 --8<-- "includes/abbreviations.md"
 
-MkDocs has some reasonably powerful features built into it, which we have extended using various plugins. This page should give you an indication of how to properly set up an individual page or category.
+The SOPs use Zensical to turn Markdown files into pages. Each category can have its own navigation settings.
 
 We'll go through the motions of setting up a new category, which will take you through most of the things needed.
 
@@ -27,7 +27,7 @@ Main Directory /
 
 Within the main `docs/` directory, create the new folder. The name of the folder will also be what's shown in the URL string - in this case it'll be `website.xyz/military/`. 
 
-Within that directory, you can see a few files. The files ending in `.md` are singular pages and follow the normal page conventions. The `.pages` file is a MkDocs specific file that tells MkDocs how to render the navigation elements. We'll touch base on that later.
+Within that directory, you can see a few files. The files ending in `.md` are singular pages and follow the normal page conventions. The `.pages` file controls how Zensical displays the directory in the navigation menu. Add `- military` to the `nav` list in `docs/.pages` to include the category in the main menu.
 
 
 ## Single Page
@@ -55,7 +55,7 @@ The `--8<-- "includes/abbreviations.md"` line pulls in the abbreviations file. T
 
 ## .pages file
 
-As eluded to before, the `.pages` file is a tells MkDocs how to render the navigation elements. 
+Zensical reads the `.pages` file in each directory through the `awesome-nav` plugin.
 
 ```
 title: Military
@@ -63,18 +63,19 @@ nav:
     - "Overview": index.md
     - "Buzz and Break": buzzandbreak.md
     - formationflying.md
-    - ...
+    - glob: "*"
+      ignore_no_matches: true
 ```
 
 The `title` property dictates how the `military/` directory is named in navigation. In this particular example, the directory is `military/`, but is defined as `title: Military`. This doesn't change how the category is processed, only displayed.
 
 Breakdown:
 
-* `nav:` - Dictates how items are shown, and in what order. This is mandatory.
+* `nav:` - Dictates how items are shown, and in what order. Omit this list to include everything in the default order.
 * `"Overview": index.md` - `"Overview"` is a manually set title, and overrides any titles defined locally within the page itself. For the `index.md` page, this is shown as the index page for the directory it sits in. Once rendered, this page sits at `website.xyz/military/`.
 * `"Buzz and Break": buzzandbreak.md` - Same as above, but this file sits at `website.xyz/military/buzzandbreak/`.
 * `formationflying.md` - In this case, this file has a `title` defined within the file itself. This would be inherited into the navigation.
-* `...` - This means that all other files within the directory will be shown in alphabetical order.
+* `glob: "*"` includes any remaining pages and subdirectories. Here, `ignore_no_matches: true` allows the list to name every page explicitly. If there are always additional pages, a single `- "*"` entry is enough.
 
 !!! hint
     It is preferential to have page titles defined locally in the page itself, rather than the `.pages` file. This makes it easier when you've edited a page - meaning that you don't have jump from file to file to fix the navigation.
