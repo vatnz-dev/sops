@@ -15,7 +15,7 @@ This area contains the operational material used when additional positions are a
 ## Event Resources
 
 - [Event positions](positions.md) lists the supplementary positions that may be activated.
-- [Terminal-area procedures](terminal-area-procedures/) provides the applicable terminal-area split diagrams and event-only SOPs.
+- Terminal-area split diagrams and event-only SOPs are available for [Auckland](terminal-area-procedures/nzaa.md), [Christchurch](terminal-area-procedures/nzch.md) and [Wellington](terminal-area-procedures/nzwn.md).
 
 !!! warning "Event-only positions"
     Event-only positions may only be staffed for an approved VATNZ event or with explicit authorisation from the Operations Director.

@@ -1,0 +1,19 @@
+{# ABOUTME: Pairs the map coordinates with the same aerodromes shown in the directory. #}
+{# ABOUTME: Derives each destination, accessible name and placard from the published navigation. #}
+{% for section in nav.items if section.title == "Aerodromes" %}
+  {% for group in section.children if group.children %}
+    {% for entry in group.children %}
+      {% set parts = entry.title | split(" - ") %}
+      {% set code = parts[0] | lower %}
+      {% set point = page.meta.markers[parts[0]] %}
+      {% if point %}
+        <a id="{{ code }}-link" href="{{ entry.url | url }}" aria-label="{{ entry.title | e }}" style="left: {{ point[0] }}%; top: {{ point[1] }}%;"></a>
+        <div id="{{ code }}-card" class="aerodrome-placard" aria-hidden="true" style="--x: {{ point[0] }}%; --y: {{ point[1] }}%;">
+          <strong>{{ parts[1] | e }} ({{ parts[0] | e }})</strong>
+          <span>{{ group.title | e }} aerodrome</span>
+          <span class="aerodrome-cta">Select for procedure information</span>
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endfor %}

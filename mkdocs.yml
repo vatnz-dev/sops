@@ -51,6 +51,7 @@ plugins:
     type: date
     # Directories are generated from pages with their own revision dates.
     exclude:
+      - terminal/index.md
       - pacific-antarctica.md
   glightbox:
     width: 100%
