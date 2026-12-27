@@ -1,12 +1,13 @@
 nav:
-    - Home: index.md
     - aerodromes
     - terminal
     - enroute
     - oceanic
-    - pacific
-    - antarctica
+    - Pacific & Antarctica:
+        - pacific-antarctica.md
+        - pacific
+        - antarctica
 #    - events
     - controller-skills
-    - contribute
     - changelog
+    - contribute

@@ -49,6 +49,9 @@ plugins:
     filename: .pages
   git-revision-date-localized:
     type: date
+    # Directories are generated from pages with their own revision dates.
+    exclude:
+      - pacific-antarctica.md
   glightbox:
     width: 100%
     height: auto
@@ -61,6 +64,7 @@ extra_css:
   - assets/css/navigation.css
   - assets/css/custom-toc.css
   - assets/css/vatnz.css
+  - assets/css/directory.css
 
 extra_javascript:
   - assets/js/article.js

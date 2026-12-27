@@ -1,0 +1,17 @@
+{# ABOUTME: Lists the sections and pages under a grouped navigation tab. #}
+{# ABOUTME: Shortens regional overview links beneath their section headings. #}
+{% for tab in nav.items if tab.title == page.meta.title %}
+  {% for section in tab.children if section.children %}
+    <h2>{{ section.title | e }}</h2>
+    <nav class="airport-links" aria-label="{{ section.title | e }}">
+      {% for entry in section.children recursive %}
+        {% if entry.children %}
+          {{ loop(entry.children) }}
+        {% elif entry.url %}
+          {% set label = "Overview" if entry.title == section.title ~ " Overview" else entry.title %}
+          <a href="{{ entry.url | url }}">{{ label | e }}<span aria-hidden="true">→</span></a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  {% endfor %}
+{% endfor %}

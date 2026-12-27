@@ -5,6 +5,9 @@
   {% include "partials/title-card.html" %}
 {% endif %}
 {{ page.content }}
+{% if page.meta.directory %}
+  {% include "partials/directory.html" %}
+{% endif %}
 {% include "partials/tags.html" %}
 {% include "partials/source-file.html" %}
 {% include "partials/feedback.html" %}
