@@ -18,7 +18,7 @@ Auckland Radio is responsible for managing oceanic air traffic control within th
 ### Event Only Positions
 
 !!! Danger "Important"
-    The following are designated as Event Only positions, and may only be staffed during a VATNZ event where approved, or if explicitly authorised by the Operations Director.
+    --8<-- "includes/event-only.md"
 
 | Position Name               | Shortcode | Callsign    | Frequency                   | Login ID   | Usage                       |
 | --------------------------- | --------- | ----------- | --------------------------- | ---------- | --------------------------- |
