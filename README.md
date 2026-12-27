@@ -43,6 +43,47 @@ Because of this, all changes should be made as a Pull Request. This also ensures
   * That everybody has visibility of what you're working on, and can provide commit-by-commit commenting and review.
   * A much better method of version control, as most PR's will be squashed and merged into `main`.
 
+## Shared content
+
+| Change | Where to edit | What follows automatically |
+| --- | --- | --- |
+| Aerodrome name | The page’s `title` in the form `NZAA - Auckland` | Sidebar, title card, directory, map label and Class C shortcut |
+| Aerodrome location on the map | `markers` in `docs/aerodromes/index.md` | The marker and its popup use the same horizontal and vertical percentages |
+| Terminal area or enroute sector | Page title and existing file path | The card uses the filename for its code. The Terminal Area directory follows its navigation order |
+| Controller Reference | `controller_reference` in `docs/index.md` | The homepage uses the listed pages in order and takes each label from the page title |
+| Release | A cycle page under `docs/changelog/YYYY/` or `docs/changelog/oceanic/YYYY/` | The home page shows the latest three domestic releases and one Oceanic release |
+| Event Only wording | [Shared paragraph](includes/event-only.md) | Each including page keeps its own admonition title and receives the same paragraph |
+
+The normal Zensical build reads the navigation and page front matter. Use the standard `Cycle 2612 (26 Nov)` or `WorldFlight (30 Oct)` title format. The day and month are the effective date, with the year supplied by the parent directory. Same-day revisions sort by descending filename, so a suffixed revision comes first. Editing older wording leaves the date order alone.
+
+Keep local exceptions with their procedure. The generated terminal directory has no revision timestamp of its own. Each terminal SOP displays its own revision date.
+
+To change the homepage shortcuts, edit the ordered list under `controller_reference` in [the homepage front matter](docs/index.md). Use a page path relative to `docs/`, omitting the `.md` suffix, for example `controller-skills/separation`. Adding a page to the sidebar does not add it to this list.
+
+## Site files
+
+- `docs/assets/css/`, `docs/assets/js/` and `docs/assets/images/` hold the shared VATNZ theme files. Each SOP section keeps its own diagrams in a nearby `assets/` folder.
+- `overrides/` contains Zensical templates. `includes/` contains shared Markdown.
+- `scripts/` contains Python tools used locally and by CI. Files there stay outside the published site.
+
+## Check changelog references
+
+On pull requests, CI checks each added or modified domestic and Oceanic cycle page against the operational SOPs and their shared snippets. To check a release locally, run
+
+```sh
+uv run --locked python scripts/references.py docs/changelog/2026/2612.md
+```
+
+The checker reads backticked identifiers in changelog bullets. It matches whole identifiers and recognises a numbered procedure such as `MIPAK5C` written as `MIPAK #C`. Review each warning in context. A match can remain valid across revisions. Check diagrams, prose, runway-specific approaches and non-standard names separately even when there are no warnings.
+
+To run the workflow checks locally, run the reference tests, build the site, then check the rendered pages.
+
+```sh
+uv run --locked python -m unittest discover -s tests
+uv run --locked zensical build --clean --strict -f production.yml
+uv run --locked python tests/site.py
+```
+
 ## Project Control
 
 The owner for this project is the Operations Director. Members of the Operations Team are also able to review PR's.
