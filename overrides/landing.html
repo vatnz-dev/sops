@@ -1,0 +1,44 @@
+{# ABOUTME: Gives controllers direct access to SOPs, contributor guidance and cycle records. #}
+{# ABOUTME: Keeps the Zensical header, search, navigation and footer on the home page. #}
+{% extends "main.html" %}
+{% block content %}
+<div class="directory">
+  <div class="welcome">
+    <div>
+      <h1>Standard Operating<br>Procedures</h1>
+      <p>Find a position, check a procedure or catch up on changes across the virtual New Zealand FIR.</p>
+      <a class="primary-link" href="aerodromes/">Browse aerodromes <span aria-hidden="true">→</span></a>
+    </div>
+    {% include "partials/skyline.html" %}
+  </div>
+  <div class="directory-columns">
+    <section>
+      <h2>Class C Aerodromes</h2>
+      <nav aria-label="Class C aerodromes" class="airport-links">
+        {% for section in nav.items if section.title == "Aerodromes" %}
+          {% for group in section.children if group.title == "Class C" %}
+            {% include "partials/airports.html" %}
+          {% endfor %}
+        {% endfor %}
+      </nav>
+      <h2>Controller Reference</h2>
+      <nav aria-label="Controller reference" class="resources">
+        {% for path in page.meta.controller_reference %}
+          {% for entry in nav.pages if entry.url == path ~ "/" %}
+            <a href="{{ entry.url | url }}">{{ entry.title | e }}</a>
+          {% endfor %}
+        {% endfor %}
+      </nav>
+    </section>
+    <section>
+      <h2>Client Changelogs</h2>
+      <nav aria-label="Client changelogs" class="cycle-links">
+        {% include "partials/cycles.html" %}
+      </nav>
+      <h2>Contributing</h2>
+      <p>Report a correction or draft a procedure.</p>
+      <div class="resources"><a href="contribute/">Start contributing</a></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
