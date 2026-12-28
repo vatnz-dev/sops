@@ -194,8 +194,7 @@ class Site(unittest.TestCase):
                 code = metadata(path).get("card", {}).get("code", path.stem.upper())
                 self.assertTrue(f'class="identifier">{code}<' in body, str(path))
         items = json.loads((site / "search.json").read_text(encoding="utf8"))["items"]
-        self.assertFalse(any(item.get("title") == "Overview" and "#" not in item["location"]
-                             for item in items if not item["location"].startswith("contribute/")))
+        self.assertFalse(any(item.get("title") == "Overview" and "#" not in item["location"] for item in items))
 
     def test_overview_labels(self):
         items = json.loads((site / "search.json").read_text(encoding="utf8"))["items"]
@@ -219,6 +218,7 @@ class Site(unittest.TestCase):
                 self.assertEqual(re.sub(r"<[^>]+>", "", active[1]).strip(), titles[route + "/"])
         self.assertEqual(titles["aerodromes/"], "Aerodrome Directory")
         self.assertEqual(titles["terminal/"], "Terminal Areas")
+        self.assertEqual(titles["contribute/"], "Start Contributing")
 
     def test_shared_admonition(self):
         snippet = Path("includes/event-only.md")
@@ -239,6 +239,55 @@ class Site(unittest.TestCase):
                 for hashes in re.findall(r"^(#+) ", path.read_text(encoding="utf8"), re.M):
                     self.assertIn(len(hashes), range(2, previous + 2), str(path))
                     previous = len(hashes)
+
+    def test_contributing(self):
+        home = article("contribute")
+        self.assertIn('id="report-a-correction"', home)
+        self.assertIn("Report a Correction", home)
+        self.assertIn("https://github.com/vatnz-dev/sops/issues/new", links(home))
+        self.assertTrue("#airspace-support" in home)
+        self.assertTrue("Operations Director" in home)
+        pages = Path("docs/contribute").glob("*.md")
+        for path in pages:
+            if path.stem != "index":
+                self.assertEqual(path.stem, metadata(path)["title"].lower().replace(" ", "-"))
+        outline = article("contribute/draft-a-procedure")
+        self.assertTrue('--8&lt;-- "includes/event-only.md"' in outline)
+        self.assertEqual(outline.count('includes/abbreviations.md'), 4)
+        examples = article("contribute/markdown-examples")
+        self.assertTrue("Admonitions" in examples)
+        self.assertTrue(Path("includes/event-only.md").read_text(encoding="utf8").strip() in examples)
+        self.assertTrue('--8&lt;-- "includes/event-only.md"' in examples)
+        self.assertIn('id="read-the-reference-check"', article("contribute/submit-a-change"))
+
+    def test_contributor_examples(self):
+        def code_blocks(path):
+            blocks = re.findall(r"<pre\b[^>]*>(.*?)</pre>", article("contribute/" + path), re.S)
+            return [unescape(re.sub(r"<[^>]+>", "", block)) for block in blocks]
+
+        examples = code_blocks("draft-a-procedure")
+        headers = [block for block in examples if "title:" in block]
+        self.assertTrue(headers)
+        for block in headers:
+            self.assertTrue(block.startswith("---\n"), block)
+            self.assertIn("title", yaml.safe_load(block.split("---", 2)[1]))
+
+    def test_preview_commands(self):
+        preview = article("contribute/preview-locally")
+        commands = unescape(re.sub(r"<[^>]+>", "", preview))
+        serve = "uv run --locked zensical serve"
+        self.assertEqual(commands.count(serve), 1)
+        self.assertLess(commands.index("git switch -c"), commands.index(serve))
+
+    def test_contributor_paths(self):
+        home = links(article("contribute"))
+        self.assertIn("draft-a-procedure/#creating-a-new-page-or-section", home)
+        self.assertIn("preview-locally/#set-up-once", home)
+        self.assertIn("submit-a-change/#what-reviewers-need", home)
+        setup = article("contribute/preview-locally")
+        self.assertIn("../draft-a-procedure/#creating-a-new-page-or-section", links(setup))
+        self.assertIn("../submit-a-change/#submit-a-local-edit", links(setup))
+        self.assertIn("../#report-a-correction", links(article("contribute/submit-a-change")))
 
     def test_map_labels(self):
         content = article("aerodromes")

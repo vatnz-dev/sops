@@ -63,6 +63,17 @@ class Browser(unittest.TestCase):
                 expect(tables.first.locator("th")).to_have_text(
                     ["Position Name", "Shortcode", "Callsign", "Frequency", "Login ID", "Usage"])
 
+    def test_procedure_outlines(self):
+        self.page.set_viewport_size({"width": 320, "height": 844})
+        self.page.goto(self.base + "/contribute/draft-a-procedure/")
+        tabs = self.page.locator("article .tabbed-labels")
+        self.assertLessEqual(tabs.bounding_box()["width"], self.page.locator("body").bounding_box()["width"])
+        for name in ("Aerodrome", "Terminal Area", "Enroute", "Oceanic"):
+            tabs.get_by_text(name, exact=True).click()
+            block = self.page.locator("article .tabbed-block:visible")
+            expect(block.locator("pre code")).to_contain_text('--8<-- "includes/abbreviations.md"')
+            expect(block.locator(".md-code__button")).to_have_count(1)
+
     def test_map_and_contents(self):
         self.page.goto(self.base + "/aerodromes/")
         self.page.locator(".map-shortcut").click()

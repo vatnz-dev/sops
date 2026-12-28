@@ -3,7 +3,7 @@
 {% set path = page.url | trim('/') | split('/') %}
 {% set group = path[0] %}
 {% set sections = {"aerodromes":"Aerodromes","contribute":"Contributing","changelog":"Client Changelogs","enroute":"Enroute","oceanic":"Oceanic","pacific":"Pacific","antarctica":"Antarctica","controller-skills":"Controller Skills","terminal":"Terminal Area"} %}
-{% set family = "changes" if group == "changelog" else "procedure" %}
+{% set family = "changes" if group == "changelog" else "writer" if group == "contribute" else "procedure" %}
 {% set label = sections[group] | default("VATNZ") %}
 {% set title = page.meta.title | default(page.title) | default(config.site_name) %}
 {% set code = "" %}

@@ -619,6 +619,22 @@ body[data-md-color-scheme] {
   height: 100%;
   z-index: -1;
 }
+.md-typeset:has([data-family='writer']) > .tabbed-set .tabbed-labels {
+  max-width: 100%;
+  margin-inline: 0;
+}
+.md-typeset:has([data-family='writer']) > p:first-of-type {
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--quiet);
+}
+.md-typeset:has([data-family='writer']) > p {
+  max-width: 78ch;
+}
+.md-typeset:has([data-family='writer']) > h2 {
+  border-top: 1px solid var(--edge);
+  padding-top: 1.25rem;
+}
 .md-typeset [data-family='changes'] + h2 {
   margin-top: 0;
 }

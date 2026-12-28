@@ -7,11 +7,9 @@ The VATNZ SOPs Refresh Project is an open-source collaborative project allowing 
 
 ## Contributing
 
-Contribution guidelines can be found within the project under [Assist Us](https://sops.vatnz.net/contribute/). 
+Any VATNZ member can [contribute to the SOPs](https://sops.vatnz.net/contribute/). [Open an issue](https://github.com/vatnz-dev/sops/issues/new), post in **#airspace-support** on the [VATNZ Discord](https://vatnz.net/discord) or send a draft to the Operations Team.
 
-**Before contributing** you should liaise with the VATNZ Operations Team to ascertain whether that particular SOP is needed. There is a fine-line between enabling a realistic service, and making our SOPs easy to navigate and understand.
-
-A specific channel for SOP development discussion exists on the VATNZ Discord. Please message the Operations Director to gain access to this channel.
+Small corrections can go straight to a pull request. Discuss substantive procedure changes with Operations before drafting. Every change goes through pull request review and requires the Operations Director's approval before publication.
 
 ## Getting Started
 
@@ -63,7 +61,7 @@ Because of this, all changes should be made as a Pull Request. This also ensures
 
 The normal Zensical build reads the navigation and page front matter. Use the standard `Cycle 2612 (26 Nov)` or `WorldFlight (30 Oct)` title format. The day and month are the effective date, with the year supplied by the parent directory. Same-day revisions sort by descending filename, so a suffixed revision comes first. Editing older wording leaves the date order alone.
 
-Keep local exceptions with their procedure. The generated terminal directory has no revision timestamp of its own. Each terminal SOP displays its own revision date.
+Use [the writing guide](docs/contribute/draft-a-procedure.md) for the snippet syntax and optional card fields. Keep local exceptions with their procedure. The generated terminal directory has no revision timestamp of its own. Each terminal SOP displays its own revision date.
 
 To change the homepage shortcuts, edit the ordered list under `controller_reference` in [the homepage front matter](docs/index.md). Use a page path relative to `docs/`, omitting the `.md` suffix, for example `controller-skills/separation`. Adding a page to the sidebar does not add it to this list.
 
