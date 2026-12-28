@@ -458,26 +458,37 @@ body[data-md-color-scheme] {
   .md-main__inner {
     margin-top: 0.75rem;
   }
-  .md-typeset table:not([class]) {
+  .md-typeset table:not([class], [data-positions]) {
     min-width: 29rem;
   }
-  .md-typeset table:not([class]):has(th:nth-child(6)) {
+  .md-typeset table:not([class], [data-positions]):has(th:nth-child(6)) {
     min-width: 36rem;
   }
-  .md-typeset table[data-positions] {
+  .md-typeset table[data-positions]:not([class]) {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
     overflow: visible;
   }
-  .md-typeset table[data-positions] td:first-child {
-    position: sticky;
-    left: 0;
-    background: var(--paper);
-    box-shadow: 1px 0 var(--edge);
-    white-space: nowrap;
+  .md-typeset table[data-positions]:not([class]) :is(th, td) {
+    padding-inline: 0.36rem;
+    max-width: 46vw;
+    overflow-wrap: anywhere;
   }
-  .md-typeset table[data-positions] th:first-child {
+  .md-typeset table[data-positions]:not([class]) :is(th, td):first-child {
     position: sticky;
     left: 0;
     box-shadow: 1px 0 var(--edge);
+    width: clamp(5rem, 34vw, 8rem);
+    max-width: clamp(5rem, 34vw, 8rem);
+    white-space: normal;
+  }
+  .md-typeset table[data-positions] td:first-child {
+    background: var(--paper);
+  }
+  .md-typeset table[data-positions]:not([class]) td[data-field='frequency'] {
+    width: 5.5rem;
+    white-space: normal;
   }
 }
 .md-typeset :is(h2, h3, h4) {

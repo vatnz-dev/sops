@@ -1,7 +1,12 @@
 // ABOUTME: Identifies position columns by their headings and separates aerodrome entries.
 // ABOUTME: Applies the same article styling after instant navigation.
 ;(() => {
+  const mobile = window.matchMedia('(max-width: 45em)')
+  const layouts = []
+  mobile.addEventListener('change', () => layouts.forEach((layout) => layout()))
+
   function positions(article) {
+    layouts.length = 0
     for (const table of article.querySelectorAll('table')) {
       const headers = Array.from(table.tHead?.rows[0]?.cells || [], (cell) => cell.textContent.trim())
       if (!headers.includes('Frequency')) continue
@@ -16,6 +21,20 @@
           }
         }
       }
+      const priority = [0, headers.indexOf('Frequency')]
+      const login = headers.findIndex((name) => name === 'Login ID' || name === 'Logon ID')
+      if (login !== -1) priority.push(login)
+      if (priority.every((column, i) => column === i)) continue
+      const order = [...new Set([...priority, ...headers.keys()])]
+      const rows = Array.from(table.rows, (row) => [row, [...row.cells]])
+      if (rows.some(([, cells]) => cells.length !== headers.length)) continue
+      const layout = () => {
+        for (const [row, cells] of rows) {
+          row.append(...(mobile.matches ? order.map((i) => cells[i]) : cells))
+        }
+      }
+      layouts.push(layout)
+      if (mobile.matches) layout()
     }
   }
 
