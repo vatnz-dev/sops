@@ -79,6 +79,20 @@ class Site(unittest.TestCase):
             self.assertIn("Oceanic Changelogs", article(route).split("</h1>")[0])
         self.assertIn("Client Changelogs", article("changelog/2026/2612").split("</h1>")[0])
 
+    def test_search_filters(self):
+        items = json.loads((site / "search.json").read_text(encoding="utf8"))["items"]
+        matches = [item for item in items if "AKELA" in item["text"]]
+        self.assertTrue(any("SOP" in item["tags"] for item in matches))
+        self.assertTrue(any("Changelog" in item["tags"] for item in matches))
+        for item in items:
+            section = item["location"].split("/")[0]
+            if section == "changelog":
+                self.assertIn("Changelog", item["tags"], item["location"])
+                self.assertNotIn("SOP", item["tags"], item["location"])
+            elif section in ("aerodromes", "terminal", "enroute", "oceanic", "pacific",
+                             "antarctica", "controller-skills"):
+                self.assertIn("SOP", item["tags"], item["location"])
+
     def test_aerodrome_groups(self):
         directory = article("aerodromes")
         groups = re.findall(r'<nav aria-label="([^"]+)" class="airport-links">(.*?)</nav>', directory, re.S)

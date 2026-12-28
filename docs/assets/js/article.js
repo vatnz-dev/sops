@@ -39,10 +39,23 @@
   }
 
   function aerodromes(article) {
-    if (!article.querySelector('[data-family="changes"]')) return
-    for (const heading of article.querySelectorAll('h3')) {
+    const title = article.querySelector('[data-family="changes"]')
+    if (!title) return
+    const group = title.querySelector('.section-group')
+    const release = group.nextSibling.textContent.trim()
+    let airport
+    for (const heading of article.querySelectorAll('h2, h3, h4, h5')) {
+      if (airport && heading.tagName <= airport.tagName) airport = null
+      if (airport && /^RWY\b/.test(heading.textContent)) {
+        const context = document.createElement('span')
+        context.className = 'runway-context'
+        context.textContent = `${group.textContent} · ${release} · ${airport.textContent}`
+        heading.prepend(context)
+      }
       const match = heading.textContent.match(/^([A-Z]{4}):\s+(.+)$/)
       if (!match) continue
+      airport = heading
+      if (heading.tagName !== 'H3') continue
       const badge = document.createElement('span')
       badge.textContent = match[1]
       badge.className = 'airport-code'

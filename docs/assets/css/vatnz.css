@@ -588,6 +588,16 @@ body[data-md-color-scheme] {
 .md-typeset [data-family='changes'] + h2 {
   margin-top: 0;
 }
+.runway-context {
+  display: none;
+}
+:target > .runway-context {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--quiet);
+  font: 500 0.74rem/1.45 var(--md-text-font);
+  text-transform: none;
+}
 .md-typeset [data-family='changes'] ~ h2 {
   display: flex;
   align-items: center;

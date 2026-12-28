@@ -43,6 +43,7 @@ theme:
 
 # Plugins
 plugins:
+  meta: {}
   search:
     lang: en
   awesome-nav:
@@ -69,6 +70,7 @@ extra_css:
 
 extra_javascript:
   - assets/js/article.js
+  - assets/js/search.js
 
 # Extra Functions / Customizations
 extra:
