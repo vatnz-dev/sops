@@ -94,7 +94,7 @@ Use the standard New Zealand sector–frequency mapping:
 | **STH** | 129.3 |
 | **KAI** | 129.4 |
 
-#### Example Manual Entry
+### Example Manual Entry
 If you are controlling **OCR** and extending the country, your Controller Info should include:
 
 `Extending BAY 119.5, NAK 123.7, OHA 126.2, KAI 129.4, STH 129.3`

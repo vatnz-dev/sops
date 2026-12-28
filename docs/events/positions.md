@@ -5,7 +5,7 @@ title: Event Positions
 --8<-- "includes/abbreviations.md"
 
 !!! Danger "Important"
-    The following are designated as Event Only positions, and may only be staffed during a VATNZ event where approved, or if explicitly authorised by the Operations Director.
+    --8<-- "includes/event-only.md"
 
 | Position Name                          | Callsign                           | Frequency | Login ID   | Usage                       |
 | -------------------------------------- | ---------------------------------- | --------- | ---------- | --------------------------- |

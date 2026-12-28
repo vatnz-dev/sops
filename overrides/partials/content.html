@@ -1,0 +1,60 @@
+{# ABOUTME: Provides consistent headings for procedures, guides and changelogs. #}
+{# ABOUTME: Leaves the Markdown body and all native article controls in place. #}
+{% include "partials/actions.html" %}
+{% if page and "<h1" not in page.content %}
+  {% include "partials/title-card.html" %}
+{% endif %}
+{% set sections = page.toc %}
+{% if sections and sections[0].level == 1 %}
+  {% set sections = sections[0].children %}
+{% endif %}
+{% if sections and not page.meta.markers and (sections | length > 3 or sections | selectattr("children") | list | length) %}
+  <details class="page-contents">
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <ul>
+        {% for section in sections recursive %}
+          <li>
+            <a href="{{ section.url }}">{{ section.content }}</a>
+            {% if section.children %}<ul>{{ loop(section.children) }}</ul>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </details>
+{% endif %}
+{% if page.meta.markers %}
+  <a class="map-shortcut" href="#aerodrome-map">Jump to the interactive map ↓</a>
+  {% for section in nav.items if section.title == "Aerodromes" %}
+    <div class="aerodrome-directory">
+      {% for group in section.children if group.children %}
+        <section>
+          <h2>{{ group.title | e }}</h2>
+          <nav aria-label="{{ group.title | e }}" class="airport-links">
+            {% include "partials/airports.html" %}
+          </nav>
+        </section>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  {% set markers %}{% include "partials/markers.html" %}{% endset %}
+  {{ page.content | replace("<!-- aerodrome-markers -->", markers) | safe }}
+{% else %}
+  {{ page.content }}
+{% endif %}
+{% if page.meta.directory %}
+  {% include "partials/directory.html" %}
+{% elif page.url == "terminal/" %}
+  <nav class="airport-links" aria-label="Terminal areas">
+    {% for section in nav.items if section.title == "Terminal Area" %}
+      {% for entry in section.children if not entry.is_index %}
+        {% set code = entry.url | trim("/") | split("/") | last | upper %}
+        <a href="{{ entry.url | url }}"><span>{{ code | e }}</span>{{ entry.title | replace(" Terminal Area", "") | e }}<span aria-hidden="true">→</span></a>
+      {% endfor %}
+    {% endfor %}
+  </nav>
+{% endif %}
+{% include "partials/tags.html" %}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

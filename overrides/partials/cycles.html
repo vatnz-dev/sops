@@ -1,0 +1,25 @@
+{# ABOUTME: Lists the three latest domestic releases and the latest Oceanic release. #}
+{# ABOUTME: Uses the effective day and month in each title and its navigation year. #}
+{% macro releases(years, limit, prefix) %}
+  {% set months = {"Jan":"01","Feb":"02","Mar":"03","Apr":"04","May":"05","Jun":"06","Jul":"07","Aug":"08","Sep":"09","Oct":"10","Nov":"11","Dec":"12"} %}
+  {% set feed = namespace(rows=[]) %}
+  {% for year in years if year.title | length == 4 %}
+    {% for entry in year.children %}
+      {% set title = entry.title | split(" (") %}
+      {% set date = title[1] | replace(")", "") | split(" ") %}
+      {% set day = ("0" ~ date[0])[-2:] %}
+      {% set key = year.title ~ months[date[1]] ~ day ~ entry.url %}
+      {% set label = day ~ " " ~ date[1] ~ " " ~ year.title %}
+      {% set feed.rows = feed.rows + [{"key":key, "name":title[0], "date":label, "url":entry.url}] %}
+    {% endfor %}
+  {% endfor %}
+  {% for release in (feed.rows | sort(attribute="key", reverse=true))[:limit] %}
+    <a href="{{ release.url | url }}"><b>{{ prefix }}{{ release.name | e }}</b><span>{{ release.date | e }}</span></a>
+  {% endfor %}
+{% endmacro %}
+{% for section in nav.items if section.title == "Changelogs" %}
+  {{ releases(section.children, 3, "") }}
+  {% for group in section.children if group.title == "Oceanic" %}
+    {{ releases(group.children, 1, "Oceanic · ") }}
+  {% endfor %}
+{% endfor %}

@@ -1,24 +1,34 @@
 ---
-  title: Overview
+title: Start Contributing
 ---
 
 --8<-- "includes/abbreviations.md"
 
-The SOPs project aims to provide a set of high quality, easily accessible, and easily maintainable SOPs to the VATNZ Community, enabling both Controllers and Pilots to enjoy a standardized and realistic service.
+“I wonder what happens if…” is a good place to start. Any VATNZ member can help improve the SOPs, even for a position they aren’t endorsed to control.
 
-This project is open-source, relying on Community contributions and support to help make these the best they can be. You don't have to have an in-depth knowledge of programming to contribute, as most of our pages are written in Markdown. Everything will be explained to you as we go.
+## Report a Correction
 
-## What are we needing?
+You can [open a GitHub issue](https://github.com/vatnz-dev/sops/issues/new){target=new}, post in **#airspace-support** on the [VATNZ Discord](https://vatnz.net/discord){target=new} or message the Operations Team directly. Share the page link, the heading and what you noticed.
 
-On VATSIM, we have to draw the line between what's hyper-realistic and the practical limitations of the network. People use VATSIM for a wide range of reasons - some seek a realistic service, whereas some people might just want to add an extra dimension to an already enjoyable hobby. When contributing to these SOPs, it's important to keep this in mind and to cater to everybody on the network.
+!!! example "A useful report"
+    “On the [Auckland page under Code F](../aerodromes/Class-C/nzaa.md#code-f), I can find the stand restrictions. Do the same limits apply to remote stands during an event?”
 
-We draw the line at things like low-visibilty and noise-abatement operations - where there offer no real benefit in the virtual environment. In contrast, procedures for Code F aircraft should be added, as these can have an effect on Pilots and their aircraft.
+If you know the fix, include it. If you’re unsure, the question is enough.
 
-## Before you start
+## Suggest a Procedure
 
-It's important that you read all of the Contribution documentation before making any changes. These will ensure that your PR's are approved and merged quickly.
+For a new procedure or a change to how a position operates, discuss it with Operations before you spend time drafting. Tell us what happens on the network and what decision the controller needs to make. A typo or broken link can go straight to a pull request.
 
-Additionally, we ask that you reach out to the Operations Team before opening a new PR for your addition. This ensures that your change is a welcome feature to the project.
+**Would this change what someone does on VATSIM?** We aim to balance realism with what pilots and controllers can simulate on the network. For example, we leave out runway condition reporting because simulators don’t model runway contamination consistently. If you’re in doubt, ask the Operations Team.
 
-!!! info "Discord"
-    There is a channel on the VATNZ Discord dedicated to the discussion and management of the these SOPS, which is not open by default to the Community. If you wish you be added to this channel, please contact the Operations Team.
+## Write a Draft
+
+Use [the outline for your position](draft-a-procedure.md#creating-a-new-page-or-section) or just write the paragraph you’d like to see. If you’re not comfortable with Git or Markdown, send a Word document, a Google Docs link or plain text to Operations. They can prepare the pull request for you.
+
+If you’re editing the site yourself, the [writing conventions](writing-conventions.md) cover terminology and the [Markdown examples](markdown-examples.md) show how the finished page will look.
+
+## Submit a Change
+
+We develop the SOPs in public on [GitHub](https://github.com/vatnz-dev/sops){target=new}. You can [propose an edit in your browser](submit-a-change.md#edit-on-github) or [preview the site locally](preview-locally.md#set-up-once) for a larger change.
+
+Every change goes through a pull request, including drafts submitted through Operations. The Operations Director owns the SOPs and gives final approval before publication. [See what reviewers need](submit-a-change.md#what-reviewers-need).

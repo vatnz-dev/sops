@@ -1,5 +1,5 @@
 ---
-  title: Overview and General Rules
+  title: Enroute Overview and General Rules
 ---
 
 New Zealand has seven Enroute Sectors, six of which can be staffed routinely on the network. This section provides detailed information on how to run each sector's operations, and lists some nuances that may be associated with them. 
@@ -105,7 +105,7 @@ VATNZ Controllers are able to staff all six permanent Enroute Sectors at once, i
 </style>
 
 <div id="enroute-map" aria-label="Interactive map of New Zealand FIR enroute sectors">
-  <img src="../assets/nz-fir-airspace.png" alt="NZ FIR Airspace Sectors">
+  <img src="assets/nz-fir-airspace.png" alt="NZ FIR Airspace Sectors">
 
   <div class="map-hotspots" aria-label="Enroute sector page links">
     <a id="ocr-link" href="OCR/" aria-label="Open OCR sector page" style="--points: 57.78% 3.14%, 68.40% 3.81%, 78.02% 7.71%, 83.95% 14.38%, 86.42% 19.05%, 67.65% 20.29%, 67.90% 23.71%, 69.75% 25.62%, 68.89% 33.71%, 62.10% 33.81%, 59.75% 24.38%, 50.25% 38.48%, 44.32% 36%, 40.25% 32.38%, 37.78% 27.14%, 38.27% 18%, 40.74% 12.19%, 47.04% 6.86%;"></a>

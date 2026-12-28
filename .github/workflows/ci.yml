@@ -29,7 +29,19 @@ jobs:
       # package versions from uv.lock. Fails if uv.lock is out of date.
       - run: uv sync --locked
 
+      - name: Test reference checks
+        run: uv run --locked python -m unittest discover -s tests
+
+      - name: Flag SOP references to changed cycles
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: uv run --locked python scripts/references.py --base "$BASE_SHA" --actions
+
       - run: uv run --locked zensical build --clean --strict -f production.yml
+
+      - name: Check rendered navigation, release dates and links
+        run: uv run --locked python tests/site.py
 
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

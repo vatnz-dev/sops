@@ -5,5 +5,10 @@
 
 title: Aerodromes
 nav:
-    - Overview: index.md
-    - "*"
+    - index.md
+    - Class-C
+    - Procedural
+    - Class-D
+    - Flight Service (FSS): Flight Service
+    - glob: "*"
+      ignore_no_matches: true

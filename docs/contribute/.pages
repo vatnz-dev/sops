@@ -1,8 +1,8 @@
 title: Contributing
 nav:
   - index.md
-  - contributing.md
-  - changes.md
-  - best-practices.md
-  - tips.md
-  - "*"
+  - draft-a-procedure.md
+  - writing-conventions.md
+  - markdown-examples.md
+  - preview-locally.md
+  - submit-a-change.md

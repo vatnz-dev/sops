@@ -1,0 +1,6 @@
+{# ABOUTME: Lists the published aerodromes within a navigation group. #}
+{# ABOUTME: Shares names and links between the directory and Class C shortcuts. #}
+{% for entry in group.children %}
+  {% set parts = entry.title | split(" - ") %}
+  <a href="{{ entry.url | url }}"><span>{{ parts[0] | e }}</span>{{ parts[1] | e }}<span aria-hidden="true">→</span></a>
+{% endfor %}

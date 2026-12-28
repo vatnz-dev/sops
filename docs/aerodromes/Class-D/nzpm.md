@@ -4,7 +4,7 @@ title: NZPM - Palmerston North
 
 --8<-- "includes/abbreviations.md"
 
-# NZPM - Palmerston North
+## Positions
 
 | Position       | Shortcode  | Callsign          | Frequency | Login ID | Type      |
 | -------------- |------------| ----------------- | --------- | -------- | --------- |

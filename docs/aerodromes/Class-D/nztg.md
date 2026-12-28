@@ -20,7 +20,7 @@ Tauranga has seven gates on the main apron and is home to over 20 private hangar
 Tauranga has six Runways in total. While only four are regularly used, the remainder are used when required or when special operations are in place.
 
 <figure markdown>
-![NZTG Ground Movements](../../assets/nztg-ad.png)
+![NZTG Ground Movements](assets/nztg-ad.png)
 <figurecaption>Tauranga Ground Movements</figurecaption>
 </figure markdown>
 
@@ -79,51 +79,51 @@ With permission from Tauranga Tower, traffic are permitted to conduct a standard
 
 
 
-# Approaches
+## Approaches
 
-## Runway 07
+### Runway 07
 
 All STARs terminate at `RUSTA` or `MORTA`, which are the IAF(s) for the RNP approach.
 
-### Missed Approach
+#### Missed Approach
 
 In the event of a missed approach, aircraft should be instructed to carry out the published missed approach procedure. This will have the aircraft climbing to 3000 feet, turning direct to `TORUV`, before holding at `RUSTA` 5000 feet or above. Aircrft can then be re-cleared for the RNP approach, or cleared a visual approach, should the conditions be suitable.
 
 !!! note "Arriving aircraft"
     Aircraft inbound for an approach are permitted to descend to 3000 feet, at the discretion of the controller.
 
-## Runway 25
+### Runway 25
 
-### Approaches
+#### Approaches
 
 All STARs terminate at `UBSET ` or `TODAN`, which are the IAF(s) for the RNP approach.
 
-### Missed Approach
+#### Missed Approach
 
 In the event of a missed approach, aircraft should be instructed to carry out the published missed approach procedure. This will have the aircraft climbing to 2000 feet, turning direct to `OLNUG`, before holding at `UBSET` at 4000 feet or above. Aircrft can then be re-cleared for the RNP approach, or cleared a visual approach, should the conditions be suitable.
 
 !!! note "Arriving aircraft"
     Aircraft inbound for an approach are permitted to descend to 3000 feet, at the discretion of the controller.
 
-# Departures
+## Departures
 
-## Procedure Assignment
+### Procedure Assignment
 
 Our Controller Clients will usually assign the most suitable departure for that aircraft's flight plan and aircraft type.
 
-### Parallel Operations
+#### Parallel Operations
 
 If both the sealed and grass runways are occupied, and both aircraft are ready for departure, the aircraft on the grass runway should be instructed to takeoff first. This avoids the need to wait two or three minutes due to wake turbulence separation. The aircraft who departs first should be instructed to make an early turn to allow successive departure of the waiting aircraft.
 
 !!! warning 
         Furthermore, simultaneous parallel operations on sealed and grass runways 07/25 are permitted only for aircraft 2300 kg or less in VFR conditions and when ATC is on duty.
 
-### Visual Departures
+#### Visual Departures
 
 !!! info
     Visual departures are almost never given in Tauranga, due to the SID being cancelled early by Bay Approach. Most aircraft will typically be cleared direct the transition fix, traffic depending. Visual Departures can be issued if requested.
 
-### Use of Taxiways and Holding Points
+#### Use of Taxiways and Holding Points
 
 Taxiway E runs parallel to Grass 07/25, for almost the entire length of the apron area.
 
