@@ -37,6 +37,13 @@ Zensical reads `mkdocs.yml` for local previews. The production configuration inh
 uv run --locked zensical build --clean --strict -f production.yml
 ```
 
+After building, run `uv run --locked python tests/site.py` to check the generated pages, links and search index. For theme changes, the optional Chromium checks exercise the mobile tables, map, contents menu and search. Install the browser once, then run the tests against `site/`.
+
+```bash
+uv run --no-project --with playwright==1.58.0 playwright install chromium
+uv run --no-project --with playwright==1.58.0 python tests/browser.py
+```
+
 GitHub Actions checks pull requests and publishes the contents of `site/` on pushes to `main`. The repository's Pages publishing source must be set to **GitHub Actions**. A full checkout provides the Git history used for page revision dates.
 
 Because of this, all changes should be made as a Pull Request. This also ensures - 
