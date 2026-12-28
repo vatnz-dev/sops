@@ -54,6 +54,33 @@
     }
   }
 
+  function aerodromeMap(map) {
+    const button = map.querySelector('button')
+    const viewport = map.querySelector('#map-window')
+    const image = map.querySelector('.map-image')
+    function zoom(x, y) {
+      viewport.classList.add('zoomed')
+      button.textContent = 'Show full map'
+      viewport.scrollLeft = x * image.offsetWidth - viewport.clientWidth / 2
+      viewport.scrollTop = y * image.offsetHeight - viewport.clientHeight / 2
+    }
+    button.addEventListener('click', () => {
+      if (viewport.classList.contains('zoomed')) {
+        viewport.classList.remove('zoomed')
+        button.textContent = 'Zoom in'
+      } else {
+        const marker = image.querySelector('.map-hotspots a')
+        zoom(marker.offsetLeft / image.offsetWidth, marker.offsetTop / image.offsetHeight)
+      }
+    })
+    image.addEventListener('click', (event) => {
+      if (viewport.classList.contains('zoomed') || !event.detail) return
+      if (event.target.closest('a')) return
+      const bounds = image.getBoundingClientRect()
+      zoom((event.clientX - bounds.left) / bounds.width, (event.clientY - bounds.top) / bounds.height)
+    })
+  }
+
   function overviewLinks() {
     for (const label of document.querySelectorAll('.md-sidebar--primary a.md-nav__link > .md-ellipsis')) {
       const title = label.textContent.trim()
@@ -70,6 +97,8 @@
     const content = document.querySelector('article.md-content__inner')
     if (!content || content === article) return
     article = content
+    const map = article.querySelector('#aerodrome-map')
+    if (map) aerodromeMap(map)
     overviewLinks()
     positions(article)
     aerodromes(article)

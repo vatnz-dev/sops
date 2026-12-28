@@ -128,6 +128,8 @@ class Site(unittest.TestCase):
     def test_aerodromes(self):
         content = article("aerodromes")
         self.assertIn('id="aerodrome-map"', content)
+        self.assertIn('aria-controls="map-window"', content)
+        self.assertIn('id="map-window"', content)
         self.assertIn("Interactive Aerodrome Map", content)
         self.assertIn("This section covers aerodrome", content)
         markers = re.findall(r'<a id="(\w+)-link"', content)

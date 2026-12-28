@@ -25,13 +25,40 @@ markers:
 This section covers aerodrome specific procedures, separated by airspace class.
 
 !!! tip "Interactive Aerodrome Map"
-    Hover over a marker or focus it with the keyboard to see its classification. Select a marker or use the directory above to open the procedure.
+    On a touch screen, tap the map to zoom in, then drag to explore. Select a marker to open its procedure. Hover over a marker or focus it with the keyboard to see its classification.
 
 <style>
   #aerodrome-map {
-    position: relative;
     width: min(100%, 46rem);
     margin: 1.5rem auto 2rem;
+  }
+
+  #aerodrome-map button {
+    display: block;
+    margin: 0 auto 0.5rem;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--edge);
+    border-radius: 0.4rem;
+    background: var(--wash);
+    color: var(--action);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #aerodrome-map .map-image {
+    position: relative;
+    cursor: zoom-in;
+  }
+
+  #map-window.zoomed {
+    max-height: 65svh;
+    overflow: auto;
+    border: 1px solid var(--edge);
+  }
+
+  #map-window.zoomed .map-image {
+    width: 2000px;
+    cursor: auto;
   }
 
   #aerodrome-map img {
@@ -47,17 +74,33 @@ This section covers aerodrome specific procedures, separated by airspace class.
 
   #aerodrome-map .map-hotspots a {
     position: absolute;
-    width: 2.36%;
+    margin: 1.18% 0 0 1.18%;
+    transform: translate(-50%, -50%);
+    width: max(6px, 1.5%);
     aspect-ratio: 1;
+    background: #174d9d;
+    border: 1px solid white;
+    box-shadow: 0 0 0 1px #153256;
     border-radius: 50%;
     cursor: pointer;
   }
 
+  #map-window.zoomed .map-hotspots a {
+    border: 6px solid transparent;
+    background-clip: padding-box;
+  }
+
+  @media (pointer: coarse) {
+    #map-window:not(.zoomed) .map-hotspots a {
+      pointer-events: none;
+    }
+  }
+
   #aerodrome-map .map-hotspots a:focus,
   #aerodrome-map .map-hotspots a:hover {
-    background: rgba(255, 255, 255, 0.22);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
-    outline: none;
+    z-index: 1;
+    background: #ffcc45;
+    outline: 3px solid #153256;
   }
 
   #aerodrome-map .aerodrome-placard {
@@ -102,15 +145,21 @@ This section covers aerodrome specific procedures, separated by airspace class.
     opacity: 1 !important;
     transform: translateY(0);
   }
+
+  #map-window.zoomed .aerodrome-placard {
+    width: min(13rem, 72vw);
+    left: calc(var(--x) + 1.18%);
+    translate: -50% 0;
+  }
 </style>
 
 <div id="aerodrome-map" aria-label="Interactive map of New Zealand aerodromes">
-  <img src="assets/interactive-sops-map.png" alt="New Zealand aerodromes and their controlling sectors">
-
-  <div class="map-hotspots" aria-label="Aerodrome procedure page links">
-    <!-- aerodrome-markers -->
+  <button type="button" aria-controls="map-window">Zoom in</button>
+  <div id="map-window">
+    <div class="map-image">
+      <!-- aerodrome-markers -->
+    </div>
   </div>
-
 </div>
 
 ## Class C
