@@ -4,6 +4,25 @@
 {% if page and "<h1" not in page.content %}
   {% include "partials/title-card.html" %}
 {% endif %}
+{% set sections = page.toc %}
+{% if sections and sections[0].level == 1 %}
+  {% set sections = sections[0].children %}
+{% endif %}
+{% if sections and not page.meta.markers and (sections | length > 3 or sections | selectattr("children") | list | length) %}
+  <details class="page-contents">
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <ul>
+        {% for section in sections recursive %}
+          <li>
+            <a href="{{ section.url }}">{{ section.content }}</a>
+            {% if section.children %}<ul>{{ loop(section.children) }}</ul>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </details>
+{% endif %}
 {% if page.meta.markers %}
   <a class="map-shortcut" href="#aerodrome-map">Jump to the interactive map ↓</a>
   {% for section in nav.items if section.title == "Aerodromes" %}

@@ -491,10 +491,44 @@ body[data-md-color-scheme] {
     white-space: normal;
   }
 }
-.md-typeset :is(h2, h3, h4) {
+.md-typeset .page-contents {
+  border-color: var(--edge);
+  background: var(--paper);
+  box-shadow: none;
+  font-size: 0.76rem;
+}
+@media (min-width: 60em) {
+  .md-typeset .page-contents {
+    display: none;
+  }
+}
+.md-typeset .page-contents summary {
+  background: var(--wash);
+  color: var(--action);
+  padding: 0.7rem 2rem 0.7rem 0.8rem;
+}
+.md-typeset .page-contents summary::before {
+  display: none;
+}
+.md-typeset .page-contents nav {
+  max-height: 55vh;
+  overflow: auto;
+}
+.md-typeset .page-contents nav :is(ul, li) {
+  list-style: none;
+  margin: 0;
+}
+.md-typeset .page-contents ul ul {
+  padding-left: 0.85rem;
+}
+.md-typeset .page-contents a {
+  display: block;
+  padding: 0.45rem 0.2rem;
+}
+.md-typeset :is(h2, h3, h4, h5) {
   scroll-margin-top: 6.5rem;
 }
-.md-typeset :is(a, button, textarea, select):focus-visible {
+.md-typeset :is(a, button, textarea, select, summary):focus-visible {
   outline: 3px solid var(--action);
   outline-offset: 3px;
 }

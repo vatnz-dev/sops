@@ -112,6 +112,10 @@
     article = content
     const map = article.querySelector('#aerodrome-map')
     if (map) aerodromeMap(map)
+    const contents = article.querySelector('.page-contents')
+    contents?.addEventListener('click', (event) => {
+      if (event.target.closest('a')) contents.open = false
+    })
     overviewLinks()
     positions(article)
     aerodromes(article)

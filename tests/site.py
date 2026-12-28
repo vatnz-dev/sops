@@ -93,6 +93,16 @@ class Site(unittest.TestCase):
                              "antarctica", "controller-skills"):
                 self.assertIn("SOP", item["tags"], item["location"])
 
+    def test_page_contents(self):
+        content = article("aerodromes/Class-C/nzaa")
+        menu = re.search(r'<details class="page-contents">(.*?)</details>', content, re.S)
+        self.assertIsNotNone(menu)
+        self.assertIn("#pushback", links(menu[1]))
+        for link in links(menu[1]):
+            self.assertTrue(f'id="{link[1:]}"' in content, link)
+        self.assertNotIn("page-contents", article())
+        self.assertNotIn("page-contents", article("aerodromes"))
+
     def test_aerodrome_groups(self):
         directory = article("aerodromes")
         groups = re.findall(r'<nav aria-label="([^"]+)" class="airport-links">(.*?)</nav>', directory, re.S)
