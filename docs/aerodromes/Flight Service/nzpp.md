@@ -10,9 +10,9 @@ title: NZPP - Paraparaumu
 !!! Danger "Important"
     --8<-- "includes/event-only.md"
 
-| Position Name   | Shortcode | Callsign                 | Frequency | Login ID | Usage      |
-| --------------- | --------- | ------------------------ | --------- | -------- | ---------- |
-| Paraparaumu FIS | PFS       | Paraparam Flight Service | 118.300   | NZPP_TWR | Event Only |
+| Position Name   | Shortcode | Callsign                 | Frequency | Login ID | Usage         |
+| --------------- | --------- | ------------------------ | --------- | -------- | ------------- |
+| Paraparaumu FIS | PFS       | Paraparam Flight Service | 118.300   | NZPP_TWR | Event Only    |
 
 ## Area of Responsibility
 
@@ -52,6 +52,8 @@ VFR aircraft should use the published preferred arrival and departure routes whe
 Pilots should remain on the Flight Service frequency whilst taxiing, operating within the circuit and manoeuvring within the MBZ.
 
 ## IFR Operations
+
+Controllers shall note - If there is no overlying APP/ENR controller. IFR clearances are not able to be issued. Therefore Pilots should be advised a clearance is unavailable. 
 
 ### IFR Departures
 
