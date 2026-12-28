@@ -7,7 +7,9 @@
 {% set label = sections[group] | default("VATNZ") %}
 {% set title = page.meta.title | default(page.title) | default(config.site_name) %}
 {% set code = "" %}
-{% if " Overview" in title %}
+{% if group == "changelog" and path[1] == "oceanic" %}
+  {% set label = "Oceanic Changelogs" %}
+{% elif " Overview" in title %}
   {% set parts = title | split(" Overview") %}
   {% set label = parts[0] %}
   {% set title = "Overview" ~ parts[1] %}

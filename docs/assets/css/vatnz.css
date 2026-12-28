@@ -445,6 +445,13 @@ body[data-md-color-scheme] {
   .md-header__title {
     font-size: 0.8rem;
   }
+  .md-header__topic:first-child .md-ellipsis {
+    font-size: 0;
+  }
+  .md-header__topic:first-child .md-ellipsis::after {
+    content: 'VATNZ SOPs';
+    font-size: 0.8rem;
+  }
   .md-content__inner {
     margin-inline: 0.8rem;
   }

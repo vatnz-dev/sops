@@ -71,6 +71,14 @@ class Site(unittest.TestCase):
         for path in choices:
             self.assertIn(metadata(Path("docs", path + ".md"))["title"], unescape(panel[0]))
 
+    def test_page_labels(self):
+        home = (site / "index.html").read_text(encoding="utf8")
+        self.assertIn("<title>VATNZ SOPs", home[:4000])
+        for release in Path("docs/changelog/oceanic").glob("????/*.md"):
+            route = release.relative_to("docs").with_suffix("")
+            self.assertIn("Oceanic Changelogs", article(route).split("</h1>")[0])
+        self.assertIn("Client Changelogs", article("changelog/2026/2612").split("</h1>")[0])
+
     def test_aerodrome_groups(self):
         directory = article("aerodromes")
         groups = re.findall(r'<nav aria-label="([^"]+)" class="airport-links">(.*?)</nav>', directory, re.S)
